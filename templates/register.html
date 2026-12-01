@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register - Neuromedix</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#02051d;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* STEP SYSTEM */
+
+.step{
+    display:none;
+    animation:fadeIn .5s ease;
+}
+
+.step.active{
+    display:block;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* FLOATING STARS */
+
+.particles{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    background:#00eaff;
+    border-radius:50%;
+    opacity:.9;
+    animation:floatStar linear infinite;
+}
+
+@keyframes floatStar{
+    0%{
+        transform:translateY(0px);
+        opacity:.9;
+    }
+
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* REGISTER SECTION */
+
+.register-section{
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    padding:120px 20px 80px;
+}
+
+/* TITLE */
+
+.small-title{
+
+    font-size:58px;
+    font-weight:900;
+    margin-bottom:25px;
+
+    background:linear-gradient(
+        90deg,
+        #00eaff,
+        #ff00cc
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:
+        0 0 18px rgba(0,234,255,.35),
+        0 0 30px rgba(255,0,204,.18);
+}
+
+/* CARD */
+
+.register-card{
+
+    width:100%;
+    max-width:660px;
+
+    background:rgba(8,12,35,.78);
+
+    border:1px solid rgba(0,234,255,.22);
+
+    border-radius:32px;
+
+    padding:45px;
+
+    backdrop-filter:blur(14px);
+
+    box-shadow:
+        0 0 30px rgba(0,234,255,.08),
+        0 0 70px rgba(255,0,204,.05);
+}
+
+/* FORM TITLES */
+
+.form-title{
+
+    text-align:center;
+
+    font-size:22px;
+    font-weight:800;
+
+    margin-bottom:32px;
+
+    color:white;
+}
+
+/* BUTTON GROUPS */
+
+.register-buttons,
+.event-grid{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    margin-bottom:35px;
+}
+
+/* BUTTONS */
+
+.btn-outline{
+
+    min-width:180px;
+
+    padding:15px 22px;
+
+    border-radius:50px;
+
+    border:1px solid #00eaff;
+
+    background:rgba(255,255,255,.05);
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s ease;
+}
+
+.btn-outline:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 0 20px rgba(0,234,255,.35);
+}
+
+/* ACTIVE BUTTON */
+
+.active-btn{
+
+    background:linear-gradient(
+        90deg,
+        #00eaff,
+        #ff00cc
+    );
+
+    border:none;
+
+    box-shadow:
+        0 0 25px rgba(0,234,255,.4);
+
+    color:white;
+}
+
+/* INPUTS */
+
+.register-card input{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-bottom:16px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:15px;
+
+    transition:.3s ease;
+}
+
+.register-card input::placeholder{
+    color:#bdbdbd;
+}
+
+.register-card input:focus{
+
+    outline:none;
+
+    border:1px solid #00eaff;
+
+    box-shadow:
+        0 0 15px rgba(0,234,255,.35);
+}
+
+/* MEMBER TITLES */
+
+.member-title{
+
+    margin:30px 0 18px;
+
+    color:#00eaff;
+
+    font-size:18px;
+    font-weight:700;
+}
+
+/* STEP BUTTONS */
+
+.step-btns{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    gap:20px;
+
+    margin-top:30px;
+}
+
+/* NEXT BUTTON */
+
+.next-btn{
+
+    padding:11px 28px;
+
+    border:none;
+
+    border-radius:25px;
+
+    cursor:pointer;
+
+    background:linear-gradient(
+        90deg,
+        #00eaff,
+        #ff00cc
+    );
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    box-shadow:
+        0 0 16px rgba(0,234,255,.28);
+
+    transition:.3s ease;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+
+    padding:11px 24px;
+
+    border-radius:25px;
+
+    border:1px solid cyan;
+
+    background:transparent;
+
+    color:cyan;
+
+    cursor:pointer;
+
+    font-size:15px;
+    font-weight:600;
+
+    transition:.3s ease;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .small-title{
+        font-size:48px;
+    }
+
+    .register-card{
+        padding:30px 20px;
+    }
+
+    .btn-outline{
+        min-width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING STARS -->
+<div class="particles"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2 class="logo">Neuromedix</h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/events">Events</a>
+        <a href="/register">Register</a>
+    </div>
+</nav>
+
+<!-- REGISTER -->
+<section class="register-section">
+
+<h1 class="small-title">Register</h1>
+
+<form action="/submit" method="POST" class="register-card">
+
+<input type="hidden" name="event" id="selectedEvent">
+
+<!-- STEP 1 -->
+<div class="step active" id="step1">
+
+    <h2 class="form-title">Choose Category</h2>
+
+    <div class="register-buttons">
+
+        <button type="button"
+                class="btn-outline category-btn"
+                onclick="selectType('technical', this)">
+            Technical
+        </button>
+
+        <button type="button"
+                class="btn-outline category-btn"
+                onclick="selectType('non-tech', this)">
+            Non Technical
+        </button>
+
+    </div>
+
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step2">
+
+    <h2 class="form-title">Choose Event</h2>
+
+    <div id="eventOptions"></div>
+
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step3">
+
+    <h2 class="form-title">Team Details</h2>
+
+    <input type="text" name="team_name" placeholder="Team Name (Unique)" required>
+
+    <!-- TEAM LEAD -->
+    <h3 class="member-title">Team Lead</h3>
+
+    <input type="text" name="lead_name" placeholder="Name" required>
+    <input type="text" name="lead_college" placeholder="College" required>
+    <input type="text" name="lead_reg" placeholder="Register Number" required>
+    <input type="email" name="lead_email" placeholder="Email" required>
+    <input type="text" name="lead_phone" placeholder="Phone" required>
+    <input type="text" name="lead_degree" placeholder="Degree / Course" required>
+
+    <!-- MEMBER 2 -->
+    <h3 class="member-title">Member 2</h3>
+
+    <input type="text" name="m2_name" placeholder="Name" required>
+    <input type="text" name="m2_college" placeholder="College" required>
+    <input type="text" name="m2_reg" placeholder="Register Number" required>
+    <input type="email" name="m2_email" placeholder="Email" required>
+    <input type="text" name="m2_phone" placeholder="Phone" required>
+    <input type="text" name="m2_degree" placeholder="Degree / Course" required>
+
+    <!-- MEMBER 3 -->
+    <div id="member3Section">
+
+        <h3 class="member-title">Member 3 (Optional)</h3>
+
+        <input type="text" name="m3_name" placeholder="Name">
+        <input type="text" name="m3_college" placeholder="College">
+        <input type="text" name="m3_reg" placeholder="Register Number">
+        <input type="email" name="m3_email" placeholder="Email">
+        <input type="text" name="m3_phone" placeholder="Phone">
+        <input type="text" name="m3_degree" placeholder="Degree / Course">
+
+    </div>
+
+    <!-- MEMBER 4 -->
+    <div id="member4Section">
+
+        <h3 class="member-title">Member 4 (Optional)</h3>
+
+        <input type="text" name="m4_name" placeholder="Name">
+        <input type="text" name="m4_college" placeholder="College">
+        <input type="text" name="m4_reg" placeholder="Register Number">
+        <input type="email" name="m4_email" placeholder="Email">
+        <input type="text" name="m4_phone" placeholder="Phone">
+        <input type="text" name="m4_degree" placeholder="Degree / Course">
+
+    </div>
+
+</div>
+
+<!-- BUTTONS -->
+<div class="step-btns">
+
+    <button type="button" class="back-btn" onclick="prevStep()">
+        Back
+    </button>
+
+    <button type="button" class="next-btn" onclick="nextStep()">
+        Next
+    </button>
+
+    <button type="submit"
+            class="next-btn"
+            id="submitBtn"
+            style="display:none;">
+        Submit
+    </button>
+
+</div>
+
+</form>
+
+</section>
+
+<script>
+
+let currentStep = 1;
+let selectedCategory = "";
+let selectedEvent = "";
+
+function showStep(step){
+
+    document.querySelectorAll(".step").forEach(s=>{
+        s.classList.remove("active");
+    });
+
+    document.getElementById("step"+step).classList.add("active");
+
+    document.getElementById("submitBtn").style.display =
+        step === 3 ? "inline-block" : "none";
+}
+
+function nextStep(){
+
+    if(currentStep === 1 && selectedCategory === ""){
+        alert("Please choose a category");
+        return;
+    }
+
+    if(currentStep === 2 && selectedEvent === ""){
+        alert("Please choose an event");
+        return;
+    }
+
+    if(currentStep < 3){
+        currentStep++;
+        showStep(currentStep);
+    }
+}
+
+function prevStep(){
+
+    if(currentStep > 1){
+        currentStep--;
+        showStep(currentStep);
+    }
+}
+
+function selectType(type, element){
+
+    selectedCategory = type;
+
+    document.querySelectorAll(".category-btn").forEach(btn=>{
+        btn.classList.remove("active-btn");
+    });
+
+    element.classList.add("active-btn");
+
+    const eventOptions = document.getElementById("eventOptions");
+
+    if(type === "technical"){
+
+        eventOptions.innerHTML = `
+
+            <div class="event-grid">
+
+                <button type="button"
+                        class="btn-outline"
+                        onclick="setEvent('Hackathon', this)">
+                    Hackathon
+                </button>
+
+                <button type="button"
+                        class="btn-outline"
+                        onclick="setEvent('Paper Presentation', this)">
+                    Paper Presentation
+                </button>
+
+            </div>
+
+        `;
+
+    } else {
+
+        eventOptions.innerHTML = `
+
+            <div class="event-grid">
+
+                <button type="button"
+                        class="btn-outline"
+                        onclick="setEvent('Quiz', this)">
+                    Quiz
+                </button>
+
+                <button type="button"
+                        class="btn-outline"
+                        onclick="setEvent('E-Sports', this)">
+                    E-Sports
+                </button>
+
+                <button type="button"
+                        class="btn-outline"
+                        onclick="setEvent('Reels Making', this)">
+                    Reels Making
+                </button>
+
+            </div>
+
+        `;
+    }
+}
+
+function setEvent(eventName, element){
+
+    selectedEvent = eventName;
+
+    document.getElementById("selectedEvent").value = eventName;
+
+    document.querySelectorAll("#eventOptions .btn-outline").forEach(btn=>{
+        btn.classList.remove("active-btn");
+    });
+
+    element.classList.add("active-btn");
+
+    const member3 = document.getElementById("member3Section");
+    const member4 = document.getElementById("member4Section");
+
+    if(eventName === "Quiz" || eventName === "Reels Making"){
+
+        member3.style.display = "none";
+        member4.style.display = "none";
+
+    }else{
+
+        member3.style.display = "block";
+        member4.style.display = "block";
+    }
+}
+
+/* FLOATING STARS */
+
+const container = document.querySelector(".particles");
+
+for(let i=0;i<120;i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left = Math.random()*100 + "vw";
+    star.style.top = Math.random()*100 + "vh";
+
+    const size = Math.random()*3 + 1 + "px";
+
+    star.style.width = size;
+    star.style.height = size;
+
+    star.style.animationDuration =
+        (Math.random()*20 + 15) + "s";
+
+    container.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>

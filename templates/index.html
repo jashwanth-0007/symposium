@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ZYNETRA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2 class="logo">ZYNETRA</h2>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/events">Events</a>
+        <a href="/register">Register</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1 class="hero-title">ZYNETRA</h1>
+    <p class="hero-sub">Where Innovation Meets Intelligence</p>
+
+  
+</section>
+
+<!-- ABOUT -->
+<section class="about hidden">
+    <h2 class="about-title">About ZYNETRA</h2>
+
+    <div class="about-box">
+        <p>
+            <span class="highlight">ZYNETRA</span> is a premier symposium that unites 
+            <span class="highlight">technology</span>, 
+            <span class="highlight">creativity</span>, and 
+            <span class="highlight">innovation</span> into one powerful platform.
+        </p>
+
+        <p>
+            It empowers students to explore ideas, compete in dynamic events, and 
+            <span class="highlight">showcase their talent</span> in a future-driven environment.
+        </p>
+
+        <p>
+            From <span class="highlight">intense hackathons</span> to engaging quizzes and creative challenges, 
+           ZYNETRA inspires participants to 
+            <span class="highlight">push boundaries</span>, collaborate, and grow.
+        </p>
+    </div>
+</section>
+<!-- EVENTS -->
+<section class="events hidden">
+    <h2 class="section-title">Explore Events</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Hackathon</h3>
+            <p>24-hour coding challenge</p>
+        </div>
+
+        <div class="card">
+            <h3>Paper Presentation</h3>
+            <p>Showcase innovative ideas</p>
+        </div>
+
+        <div class="card">
+            <h3>E-Sports</h3>
+            <p>Competitive gaming</p>
+        </div>
+
+        <div class="card">
+            <h3>Quiz</h3>
+            <p>Test your knowledge</p>
+        </div>
+
+        <div class="card">
+            <h3>Reels Making</h3>
+            <p>Create engaging content</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="cta hidden">
+    <h2>Ready to Experience NZYNETRA?</h2>
+    <p>Join innovators, creators, and thinkers for an unforgettable experience.</p>
+    <a href="/register" class="btn">Register Now</a>
+</section>
+
+<!-- SCROLL ANIMATION -->
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".hidden").forEach(el => observer.observe(el));
+</script>
+
+<!-- 🌌 FLOATING STARS -->
+<script>
+const canvas = document.createElement("canvas");
+document.body.appendChild(canvas);
+
+canvas.style.position = "fixed";
+canvas.style.top = 0;
+canvas.style.left = 0;
+canvas.style.zIndex = "-1";
+
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+// stars
+let stars = [];
+for (let i = 0; i < 120; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2,
+        speed: Math.random() * 0.5 + 0.2
+    });
+}
+
+function animateStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "cyan";
+
+    stars.forEach(star => {
+        star.y += star.speed;
+
+        if (star.y > canvas.height) {
+            star.y = 0;
+            star.x = Math.random() * canvas.width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animateStars);
+}
+animateStars();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Events - ZYNETRA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 🌌 BACKGROUND -->
+<div class="particles">
+    <script>
+        for (let i = 0; i < 120; i++) {
+            let star = document.createElement("span");
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.top = Math.random() * 100 + "vh";
+            star.style.animationDuration = (5 + Math.random() * 10) + "s";
+            document.querySelector(".particles").appendChild(star);
+        }
+    </script>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2 class="logo">ZYNETRA</h2>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/events">Events</a>
+        <a href="/register">Register</a>
+    </div>
+</nav>
+
+<!-- TITLE -->
+<section class="hero-small">
+    <h1 class="section-title">Explore Events</h1>
+</section>
+
+<!-- TECH EVENTS -->
+<section class="events-section">
+    <h2 class="category-title">Technical Events</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Hackathon</h3>
+            <p>Innovate your solutions</p>
+            <button class="btn event-btn" data-event="hackathon">View Details</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📊</div>
+            <h3>Paper Presentation</h3>
+            <p>Showcase innovative ideas</p>
+            <button class="btn event-btn" data-event="paper">View Details</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- NON TECH EVENTS -->
+<section class="events-section">
+    <h2 class="category-title">Non-Technical Events</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🎮</div>
+            <h3>E-Sports</h3>
+            <p>Competitive gaming</p>
+            <button class="btn event-btn" data-event="esports">View Details</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>Quiz</h3>
+            <p>Test your knowledge</p>
+            <button class="btn event-btn" data-event="quiz">View Details</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎬</div>
+            <h3>Reels Making</h3>
+            <p>Create engaging content</p>
+            <button class="btn event-btn" data-event="reels">View Details</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ✅ MODAL -->
+<div id="eventModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+
+        <h3>Rules:</h3>
+        <ul id="modalRules"></ul>
+    </div>
+</div>
+
+<!-- ✅ SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const modal = document.getElementById("eventModal");
+    const title = document.getElementById("modalTitle");
+    const desc = document.getElementById("modalDesc");
+    const rulesList = document.getElementById("modalRules");
+    const closeBtn = document.querySelector(".close-btn");
+
+    const data = {
+        hackathon: {
+            title: "Hackathon",
+            desc: "Coding challenge to solve real-world problems.",
+            rules: ["Team of 2-4", "No plagiarism", "Bring your laptop"]
+        },
+        paper: {
+            title: "Paper Presentation",
+            desc: "Present innovative ideas in AI and technology.",
+            rules: ["Team of 2-4 members", "PPT required", "10 minutes presentation"]
+        },
+        esports: {
+            title: "E-Sports",
+            desc: "Competitive gaming battles.",
+            rules: ["No cheating", "Follow fair play rules"]
+        },
+        quiz: {
+            title: "Quiz",
+            desc: "Test your technical and logical knowledge.",
+            rules: ["Team of 2", "No mobile usage"]
+        },
+        reels: {
+            title: "Reels Making",
+            desc: "Create short creative reels.",
+            rules: ["30–60 seconds", "Original content only"]
+        }
+    };
+
+    document.querySelectorAll(".event-btn").forEach(button => {
+        button.addEventListener("click", function () {
+
+            let event = this.getAttribute("data-event");
+            let selected = data[event];
+
+            title.innerText = selected.title;
+            desc.innerText = selected.desc;
+
+            rulesList.innerHTML = "";
+            selected.rules.forEach(r => {
+                let li = document.createElement("li");
+                li.innerText = r;
+                rulesList.appendChild(li);
+            });
+
+            modal.style.display = "block";
+        });
+    });
+
+    closeBtn.onclick = () => modal.style.display = "none";
+
+    window.onclick = (e) => {
+        if (e.target === modal) {
+            modal.style.display = "none";
+        }
+    };
+
+});
+</script>
+
+</body>
+</html>
